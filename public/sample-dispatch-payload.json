@@ -1,0 +1,44 @@
+{
+  "servicetrade_location_name": "New Blank Location",
+  "servicetrade_job_number": 45796757,
+  "servicetrade_job_id": 2391577924960961,
+  "servicetrade_assets": [
+    {
+      "asset_id": 2279681363782913,
+      "name": "New Blank Location",
+      "type": "location",
+      "parent_id": null
+    },
+    {
+      "asset_id": 2397591042474689,
+      "name": "Main Building",
+      "type": "building_group",
+      "parent_id": 2279681363782913,
+      "properties_location_in_site": "Main Building"
+    },
+    {
+      "asset_id": 3001,
+      "name": "Wet Sprinkler System",
+      "type": "sprinkler_system",
+      "parent_id": 2397591042474689,
+      "properties_manufacturer": "Viking",
+      "properties_model": "MIC-100"
+    }
+  ],
+  "servicetrade_assets_building_group": [
+    {
+      "asset_id": 2397591042474689,
+      "name": "Main Building",
+      "type": "building_group",
+      "parent_id": 2279681363782913
+    }
+  ],
+  "servicetrade_assets_sprinkler_system": [
+    {
+      "asset_id": 3001,
+      "name": "Wet Sprinkler System",
+      "type": "sprinkler_system",
+      "parent_id": 2397591042474689
+    }
+  ]
+}

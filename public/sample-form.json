@@ -1,0 +1,365 @@
+{
+  "_id": "ios-shell-demo-form",
+  "type": "document",
+  "name": "Fire Extinguisher Inspection",
+  "createdOn": 1750000000000,
+  "deleted": false,
+  "fields": [
+    {
+      "_id": "fld-tech-name",
+      "file": "file-main",
+      "type": "text",
+      "identifier": "technician_name",
+      "title": "Technician Name",
+      "value": "Aaron Shoemaker"
+    },
+    {
+      "_id": "fld-inspection-date",
+      "file": "file-main",
+      "type": "date",
+      "identifier": "inspection_date",
+      "title": "Inspection Date",
+      "value": "2026-07-22"
+    },
+    {
+      "_id": "fld-location",
+      "file": "file-main",
+      "type": "text",
+      "identifier": "properties_location_in_site",
+      "title": "Location in Site",
+      "value": ""
+    },
+    {
+      "_id": "fld-notes-block",
+      "file": "file-main",
+      "type": "block",
+      "title": "General site notes and access instructions appear below."
+    },
+    {
+      "_id": "fld-access-notes",
+      "file": "file-main",
+      "type": "textarea",
+      "identifier": "access_notes",
+      "title": "Access Notes",
+      "value": ""
+    },
+    {
+      "_id": "fld-system-manufacturer",
+      "file": "file-main",
+      "type": "text",
+      "identifier": "properties_manufacturer",
+      "title": "Manufacturer",
+      "value": ""
+    },
+    {
+      "_id": "fld-system-model",
+      "file": "file-main",
+      "type": "text",
+      "identifier": "properties_model",
+      "title": "Model",
+      "value": ""
+    },
+    {
+      "_id": "fld-system-serial",
+      "file": "file-main",
+      "type": "text",
+      "identifier": "properties_serial",
+      "title": "Serial Number",
+      "value": ""
+    },
+    {
+      "_id": "fld-pressure-ok",
+      "file": "file-main",
+      "type": "checkbox",
+      "identifier": "pressure_ok",
+      "title": "Pressure Gauge in Green",
+      "value": false
+    },
+    {
+      "_id": "fld-seal-intact",
+      "file": "file-main",
+      "type": "checkbox",
+      "identifier": "seal_intact",
+      "title": "Tamper Seal Intact",
+      "value": true,
+      "hidden": true,
+      "logic": {
+        "action": "show",
+        "eval": "and",
+        "conditions": [
+          { "field": "fld-pressure-ok", "condition": "=", "value": "true" }
+        ]
+      }
+    },
+    {
+      "_id": "fld-condition",
+      "file": "file-main",
+      "type": "dropdown",
+      "identifier": "overall_condition",
+      "title": "Overall Condition",
+      "value": "Good",
+      "options": [
+        { "_id": "opt-good", "value": "Good" },
+        { "_id": "opt-fair", "value": "Fair" },
+        { "_id": "opt-poor", "value": "Poor" }
+      ]
+    },
+    {
+      "_id": "fld-service-tags",
+      "file": "file-main",
+      "type": "multiSelect",
+      "identifier": "service_tags",
+      "title": "Service Tags",
+      "value": ["opt-monthly"],
+      "options": [
+        { "_id": "opt-monthly", "value": "Monthly" },
+        { "_id": "opt-quarterly", "value": "Quarterly" },
+        { "_id": "opt-annual", "value": "Annual" }
+      ]
+    },
+    {
+      "_id": "fld-tech-signature",
+      "file": "file-main",
+      "type": "signature",
+      "identifier": "technician_signature",
+      "title": "Technician Signature",
+      "value": ""
+    },
+    {
+      "_id": "col-sprinkler-system",
+      "file": "file-main",
+      "type": "collection",
+      "identifier": "servicetrade_assets_sprinkler_system",
+      "title": "Sprinkler Systems",
+      "value": [
+        {
+          "_id": "sys-row-1",
+          "asset_id": 3001,
+          "parent_id": 2397591042474689,
+          "col-sys-manufacturer": "Viking",
+          "col-sys-model": "MIC-100",
+          "col-sys-serial": "",
+          "col-sys-pressure": false,
+          "col-sys-seal": true,
+          "col-sys-condition": "Good",
+          "col-sys-tags": ["Monthly"]
+        }
+      ],
+      "schema": {
+        "collectionSchemaId": {
+          "title": "Sprinkler System",
+          "root": true,
+          "children": [],
+          "tableColumns": [
+            {
+              "_id": "col-sys-manufacturer",
+              "identifier": "properties_manufacturer",
+              "type": "text",
+              "title": "Manufacturer"
+            },
+            {
+              "_id": "col-sys-model",
+              "identifier": "properties_model",
+              "type": "text",
+              "title": "Model"
+            },
+            {
+              "_id": "col-sys-serial",
+              "identifier": "properties_serial",
+              "type": "text",
+              "title": "Serial Number"
+            },
+            {
+              "_id": "col-sys-pressure",
+              "identifier": "pressure_ok",
+              "type": "checkbox",
+              "title": "Pressure Gauge in Green"
+            },
+            {
+              "_id": "col-sys-seal",
+              "identifier": "seal_intact",
+              "type": "checkbox",
+              "title": "Tamper Seal Intact"
+            },
+            {
+              "_id": "col-sys-condition",
+              "identifier": "overall_condition",
+              "type": "dropdown",
+              "title": "Overall Condition",
+              "options": [
+                { "_id": "opt-good", "value": "Good" },
+                { "_id": "opt-fair", "value": "Fair" },
+                { "_id": "opt-poor", "value": "Poor" }
+              ]
+            },
+            {
+              "_id": "col-sys-tags",
+              "identifier": "service_tags",
+              "type": "multiSelect",
+              "title": "Service Tags",
+              "options": [
+                { "_id": "opt-monthly", "value": "Monthly" },
+                { "_id": "opt-quarterly", "value": "Quarterly" },
+                { "_id": "opt-annual", "value": "Annual" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "_id": "col-fire-extinguisher",
+      "file": "file-main",
+      "type": "collection",
+      "identifier": "servicetrade_assets_fire_extinguisher",
+      "title": "Fire Extinguishers",
+      "value": [
+        {
+          "_id": "row-1",
+          "system_asset_id": 3001,
+          "col-make": "Amerex",
+          "col-model": "B402",
+          "col-pass": true,
+          "col-severity": "Low"
+        },
+        {
+          "_id": "row-2",
+          "system_asset_id": 3001,
+          "col-make": "Kidde",
+          "col-model": "Pro210",
+          "col-pass": false,
+          "col-severity": "Medium"
+        }
+      ],
+      "schema": {
+        "collectionSchemaId": {
+          "title": "Fire Extinguisher",
+          "root": true,
+          "children": [],
+          "tableColumns": [
+            {
+              "_id": "col-make",
+              "identifier": "properties_manufacturer",
+              "type": "text",
+              "title": "Manufacturer"
+            },
+            {
+              "_id": "col-model",
+              "identifier": "properties_model",
+              "type": "text",
+              "title": "Model"
+            },
+            {
+              "_id": "col-pass",
+              "identifier": "inspection_pass",
+              "type": "checkbox",
+              "title": "Pass"
+            },
+            {
+              "_id": "col-severity",
+              "identifier": "deficiency_severity",
+              "type": "dropdown",
+              "title": "Severity",
+              "hidden": true,
+              "logic": {
+                "action": "show",
+                "eval": "and",
+                "conditions": [
+                  { "field": "col-pass", "condition": "=", "value": "false" }
+                ]
+              },
+              "options": [
+                { "_id": "sev-low", "value": "Low" },
+                { "_id": "sev-med", "value": "Medium" },
+                { "_id": "sev-high", "value": "High" }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "_id": "file-main",
+      "name": "Inspection",
+      "styles": {},
+      "pageOrder": ["page-info", "page-system", "page-devices", "page-signoff"],
+      "views": [
+        {
+          "type": "mobile",
+          "pageOrder": ["page-info", "page-system", "page-devices", "page-signoff"]
+        }
+      ],
+      "pages": [
+        {
+          "_id": "page-info",
+          "name": "Job Info",
+          "width": 816,
+          "height": 1056,
+          "cols": 12,
+          "rowHeight": 24,
+          "layout": "grid",
+          "presentation": "classic",
+          "fieldPositions": [
+            { "field": "fld-tech-name", "x": 0, "y": 0, "w": 6, "h": 1 },
+            { "field": "fld-inspection-date", "x": 6, "y": 0, "w": 6, "h": 1 },
+            { "field": "fld-location", "x": 0, "y": 1, "w": 12, "h": 1 },
+            { "field": "fld-notes-block", "x": 0, "y": 2, "w": 12, "h": 1 },
+            { "field": "fld-access-notes", "x": 0, "y": 3, "w": 12, "h": 2 }
+          ]
+        },
+        {
+          "_id": "page-system",
+          "name": "System",
+          "width": 816,
+          "height": 1056,
+          "cols": 12,
+          "rowHeight": 24,
+          "layout": "grid",
+          "presentation": "classic",
+          "_repeatField": "servicetrade_assets_sprinkler_system",
+          "fieldPositions": [
+            { "field": "fld-system-manufacturer", "x": 0, "y": 0, "w": 6, "h": 1 },
+            { "field": "fld-system-model", "x": 6, "y": 0, "w": 6, "h": 1 },
+            { "field": "fld-system-serial", "x": 0, "y": 1, "w": 12, "h": 1 },
+            { "field": "fld-pressure-ok", "x": 0, "y": 2, "w": 6, "h": 1 },
+            { "field": "fld-seal-intact", "x": 6, "y": 2, "w": 6, "h": 1 },
+            { "field": "fld-condition", "x": 0, "y": 3, "w": 6, "h": 1 },
+            { "field": "fld-service-tags", "x": 6, "y": 3, "w": 6, "h": 1 }
+          ]
+        },
+        {
+          "_id": "page-devices",
+          "name": "Devices",
+          "hidden": true,
+          "logic": {
+            "action": "show",
+            "eval": "and",
+            "conditions": [
+              { "field": "fld-service-tags", "condition": "=", "value": "opt-monthly" }
+            ]
+          },
+          "width": 816,
+          "height": 1056,
+          "cols": 12,
+          "rowHeight": 24,
+          "layout": "grid",
+          "presentation": "classic",
+          "fieldPositions": [{ "field": "col-fire-extinguisher", "x": 0, "y": 0, "w": 12, "h": 8 }]
+        },
+        {
+          "_id": "page-signoff",
+          "name": "Sign Off",
+          "width": 816,
+          "height": 1056,
+          "cols": 12,
+          "rowHeight": 24,
+          "layout": "grid",
+          "presentation": "classic",
+          "fieldPositions": [{ "field": "fld-tech-signature", "x": 0, "y": 0, "w": 12, "h": 4 }]
+        }
+      ]
+    }
+  ]
+}
